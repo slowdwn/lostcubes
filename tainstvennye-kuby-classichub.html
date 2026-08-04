@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таинственные кубы — Classic HUB (1080p Dashboard)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0d0d0d;
+    --bg-2: #0a0a0a;
+    --panel: #161616;
+    --panel-2: #1a1a1a;
+    --panel-soft: rgba(255,255,255,0.03);
+    --line: rgba(255,255,255,0.08);
+    --yellow: #f5c518;
+    --yellow-soft: rgba(245,197,24,0.14);
+    --ink: #ffffff;
+    --ink-dim: #b7b7b7;
+    --ink-mute: #6f6f6f;
+    --green: #3ecf7e;
+    --red: #ef4b4b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg);}
+  
+  /* Фиксация в один экран */
+  body{
+    color:var(--ink);
+    font-family:'Montserrat', sans-serif;
+    height: 100vh;
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+  }
+  
+  a{color:inherit; text-decoration:none; cursor:pointer;}
+  
+  /* Расширенный контейнер для 1920px */
+  .wrap{max-width: 1800px; width: 100%; margin:0 auto; padding:0 30px;}
+
+  /* ===================== HEADER ===================== */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--bg-2);
+    flex-shrink: 0;
+  }
+  .top-row{
+    display:flex; align-items:center; gap:22px;
+    padding:14px 0 10px;
+  }
+  .logo{
+    font-family:'Montserrat', sans-serif; font-weight:800; font-size:20px;
+    display:flex; align-items:center; gap:8px; flex-shrink:0;
+    letter-spacing:-0.01em;
+  }
+  .logo .hub{
+    background:var(--yellow); color:#0a0a0a;
+    padding:2px 8px 3px; border-radius:4px; font-size:17px; font-weight:800;
+  }
+  .search{
+    flex:1; max-width:400px;
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:8px 14px;
+    font-family:'Montserrat', sans-serif; font-size:12.5px; color:var(--ink-mute);
+  }
+  .sort{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:8px; padding:8px 14px;
+    font-size:12px; color:var(--ink-dim);
+    display:flex; align-items:center; gap:8px; white-space:nowrap;
+  }
+  .sort::after{content:"⌄"; color:var(--ink-mute);}
+  .spacer{flex:1;}
+  .btn-outline{
+    border:1px solid rgba(255,255,255,0.18);
+    color:var(--ink);
+    padding:8px 16px;
+    border-radius:8px;
+    font-size:11.5px; font-weight:700; letter-spacing:.03em;
+    white-space:nowrap; transition:.15s;
+  }
+  .btn-outline:hover{border-color:var(--yellow); color:var(--yellow);}
+
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 0 10px;
+  }
+  .nav-tabs{ display:flex; align-items:center; gap:24px; }
+  .nav-tabs a{
+    font-size:12.5px; color:var(--ink-mute); font-weight:600;
+    padding-bottom:10px; position:relative; top:5px;
+  }
+  .nav-tabs a.active{ color:var(--ink); }
+  .nav-tabs a.active::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--yellow); border-radius:2px;
+  }
+  .badges{ display:flex; align-items:center; gap:10px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:10px; letter-spacing:.04em;
+    padding:5px 10px; border-radius:20px; font-weight:700;
+    border:1px solid var(--line);
+  }
+  .badge .dot{width:5px; height:5px; border-radius:50%;}
+  .badge.b-yellow{ color:var(--yellow); border-color:rgba(245,197,24,0.35); background:var(--yellow-soft); }
+  .badge.b-yellow .dot{ background:var(--yellow); box-shadow:0 0 6px var(--yellow); }
+  .badge.b-red{ color:#ff8080; border-color:rgba(239,75,75,0.35); background:rgba(239,75,75,0.1); }
+  .badge.b-red .dot{ background:var(--red); box-shadow:0 0 6px var(--red); }
+  .badge.b-green{ color:#7fe3a8; border-color:rgba(62,207,126,0.35); background:rgba(62,207,126,0.1); }
+  .badge.b-green .dot{ background:var(--green); box-shadow:0 0 6px var(--green); }
+
+  /* ===================== MAIN CONTENT AREA ===================== */
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  /* Сетка верхнего ряда: Герой + Лор + Награда */
+  .top-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: 16px;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:
+      radial-gradient(ellipse 700px 400px at 8% -10%, rgba(245,197,24,0.10), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 100% 110%, rgba(245,197,24,0.06), transparent 60%),
+      linear-gradient(180deg, var(--panel), var(--panel-2));
+    padding:24px 30px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    position:relative;
+  }
+  .hero-left{ max-width: 600px; }
+  .case-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--yellow); font-weight: 600;
+    border:1px solid rgba(245,197,24,0.4); background:var(--yellow-soft);
+    padding:5px 12px; border-radius:20px;
+    margin-bottom:12px;
+  }
+  .case-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 8px var(--yellow);}
+  .hero h1{
+    font-weight:800; font-size:32px; line-height:1.05; letter-spacing:-0.01em;
+    margin-bottom:10px;
+  }
+  .hero .lead{ color:var(--ink-dim); font-size:13px; line-height:1.6; margin-bottom:8px; }
+  .hero .lead .redact{ background:rgba(255,255,255,0.9); color:transparent; border-radius:2px; padding:0 2px; }
+  .hero .sub{ font-size:11px; color:var(--ink-mute); margin-top:10px; font-weight: 500; }
+  .hero .sub b{ color:var(--ink-dim); font-weight:700; }
+
+  /* 3D CUBE - Уменьшен под один экран */
+  .cube-stage{ perspective:500px; width:130px; height:130px; flex-shrink:0; display:flex; align-items:center; justify-content:center;}
+  .cube{
+    width:90px; height:90px; position:relative;
+    transform-style:preserve-3d;
+    animation:spin 11s infinite linear;
+  }
+  .cube div{
+    position:absolute; width:90px; height:90px;
+    border:1px solid rgba(245,197,24,0.5);
+    background:linear-gradient(155deg, rgba(245,197,24,0.14), rgba(255,255,255,0.03));
+    box-shadow:0 0 20px rgba(245,197,24,0.18) inset;
+  }
+  .cube .f1{ transform:translateZ(45px); }
+  .cube .f2{ transform:rotateY(180deg) translateZ(45px); }
+  .cube .f3{ transform:rotateY(90deg) translateZ(45px); }
+  .cube .f4{ transform:rotateY(-90deg) translateZ(45px); }
+  .cube .f5{ transform:rotateX(90deg) translateZ(45px); }
+  .cube .f6{ transform:rotateX(-90deg) translateZ(45px); }
+  @keyframes spin{ from{transform:rotateX(-18deg) rotateY(0);} to{transform:rotateX(-18deg) rotateY(360deg);} }
+
+  /* ===================== PANELS (Lore & Reward) ===================== */
+  .panel-box{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    border-radius:12px; padding:20px 24px;
+    position:relative; display:flex; flex-direction:column;
+  }
+  .panel-box::before{
+    content:""; position:absolute; top:0; left:20px; right:20px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(245,197,24,0.5), transparent);
+  }
+  .eyebrow{
+    font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--yellow); font-weight: 700;
+    display:flex; align-items:center; gap:8px; margin-bottom:12px;
+  }
+  .eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .panel-box p{ font-size:12px; line-height:1.55; color:var(--ink-dim); margin-bottom:8px; }
+  .panel-box p.lead2{ color:var(--ink); font-weight:600; margin-bottom:10px; }
+  .signoff{
+    margin-top:auto; font-size:10px; color:var(--ink-mute); 
+    border-top:1px dashed var(--line); padding-top:10px; font-weight: 500;
+  }
+
+  .reward{ text-align:center; justify-content:center; align-items:center; }
+  .reward .lock{ width:36px; height:36px; margin-bottom:12px; }
+  .reward .lock svg{ width:100%; height:100%; filter:drop-shadow(0 0 10px rgba(245,197,24,0.45)); }
+  .reward h3{ font-weight:800; font-size:17px; margin-bottom:8px; }
+  .reward p{ color:var(--ink-mute); margin:0; }
+
+  /* ===================== SECTION HEAD & CUBES GRID ===================== */
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .section-head h2{ font-weight:800; font-size:20px; font-style:italic; letter-spacing:-0.01em; }
+  .section-head .count{ font-size:11px; color:var(--ink-mute); font-weight: 600; }
+
+  .cubes-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .cube-card{
+    border:1px solid var(--line); background:var(--panel); border-radius:12px;
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  
+  /* ===================== VISUAL BLOCK (ИЗОБРАЖЕНИЕ + ЗАМОК) ===================== */
+  .cube-card .visual{
+    height:100px; position:relative;
+    background: #0f0f0f;
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden; 
+  }
+  .cube-card .visual .cube-img {
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    object-fit:cover; 
+    opacity:0.35; 
+    transition:0.2s;
+    z-index: 1;
+  }
+  .cube-card:hover .visual .cube-img {
+    opacity:0.6; 
+  }
+  .cube-card .visual .tag,
+  .cube-card .visual .status {
+    z-index:2; 
+  }
+  .cube-card .visual .tag{
+    position:absolute; top:10px; left:10px;
+    background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
+    font-size:9.5px; font-weight:600; letter-spacing:.05em;
+    padding:4px 8px; border-radius:6px; border:1px solid var(--line);
+  }
+  .cube-card .visual .status{
+    position:absolute; top:10px; right:10px;
+    font-size:8.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--ink-mute); display:flex; align-items:center; gap:4px;
+    background:rgba(0,0,0,0.55); padding:4px 8px; border-radius:6px; border:1px solid var(--line);
+  }
+  .cube-card .visual .status .sq{ width:4px; height:4px; background:var(--ink-mute); }
+  
+  .lock-icon{
+    width:32px; height:32px;
+    z-index:2; 
+    position:relative;
+  }
+  .lock-icon svg{
+    width:100%; height:100%; 
+    filter:drop-shadow(0 0 10px rgba(245,197,24,0.45));
+  }
+  
+  /* ===================== CUBE CARD BODY ===================== */
+  .cube-card .body{ padding:12px 16px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .cube-card .style-tag{
+    font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--yellow);
+  }
+  .cube-card .title{ font-weight:700; font-size:14px; }
+  .cube-card .clue{ font-size:11.5px; color:var(--ink-dim); line-height:1.45; font-style:italic; }
+
+  /* ===================== RULES (Горизонтальная полоса) ===================== */
+  .rules-bar{
+    display:grid; grid-template-columns: repeat(6, 1fr); gap:12px;
+  }
+  .rule-item{
+    border:1px solid var(--line); background:var(--panel-soft); border-radius:10px;
+    padding:12px; display:flex; flex-direction:row; align-items:flex-start; gap:8px;
+    font-size:11px; line-height:1.4; color:var(--ink-dim);
+  }
+  .rule-item .n{ color:var(--yellow); font-size:12px; flex-shrink:0; font-weight:800; }
+  .rule-item b{ color:var(--ink); font-weight:700; }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    border-top:1px solid var(--line);
+    background:var(--bg-2);
+    flex-shrink: 0;
+  }
+  .footer-bottom{
+    padding:12px 30px; font-size:11px; color:var(--ink-mute); font-weight: 500;
+    display:flex; align-items:center; justify-content:space-between;
+    max-width: 1800px; margin: 0 auto; width: 100%;
+  }
+</style>
+</head>
+<body>
+
+
+
+<main class="wrap main-content">
+
+  <!-- ВЕРХНИЙ БЛОК: ГЕРОЙ + АРХИВ + НАГРАДА -->
+  <div class="top-layout">
+    <div class="hero">
+      <div class="hero-left">
+        <span class="case-tag"><span class="dot"></span>Дело №01 - Сезон 3 - Активно</span>
+        <h1>ТАИНСТВЕННЫЕ КУБЫ</h1>
+        <p class="lead">После обновления границ мира системы дважды зафиксировали кратковременный скачок энергии в структуре чанков - будто кто-то переписал реальность и не убрал черновик.</p>
+        <p class="lead">Куб не издаёт звука. Но если стоять рядом достаточно долго то кажется, что он считает. Их четыре, они расколоты по миру, и найти их можно где угодно.</p>
+        <div class="sub">anomaly log · координаты утеряны · <b>4 объекта не локализованы</b></div>
+      </div>
+      <div class="cube-stage">
+        <div class="cube">
+          <div class="f1"></div><div class="f2"></div><div class="f3"></div>
+          <div class="f4"></div><div class="f5"></div><div class="f6"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="eyebrow">Архивная запись</div>
+      <p class="lead2">Мир помнит не всё, что в нём когда-то было — но забытое иногда всплывает само.</p>
+      <p>Вскоре после сбоя начали находить их: идеально ровные чёрные кубы, что не разрушаются киркой, не горят в лаве и не тонут в воде. Никто не знает, откуда они взялись, но их геометрия пугает.</p>
+      <div class="signoff">// season_3_anomaly.log - доступ ограничен до конца сезона</div>
+    </div>
+
+    <div class="panel-box reward">
+      <div class="lock">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="4" y="11" width="16" height="10" rx="1.5" stroke="#f5c518" stroke-width="1.6"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#f5c518" stroke-width="1.6"/>
+          <circle cx="12" cy="16" r="1.8" fill="#f5c518"/>
+        </svg>
+      </div>
+      <h3>Приз запечатан</h3>
+      <p>Известен только тому, кто первым принесёт 4 куба с координатами. До этого - его не существует.</p>
+    </div>
+  </div>
+
+  <!-- ЦЕНТРАЛЬНЫЙ БЛОК: КАРТОЧКИ КУБОВ -->
+  <div>
+    <div class="section-head">
+      <h2>4 объекта</h2>
+      <span class="count">0 / 4 найдено</span>
+    </div>
+    <div class="cubes-grid">
+      
+      <!-- КУБ 1 -->
+      <div class="cube-card">
+        <div class="visual">
+          <img src="https://i.imgur.com/PWBHfN4.jpeg" alt="Первый куб" class="cube-img">
+          <span class="tag">ОБЪЕКТ // I</span>
+          <span class="status"><span class="sq"></span>не найден</span>
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="#f5c518" stroke-width="1.8"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#f5c518" stroke-width="1.8"/>
+              <circle cx="12" cy="16" r="1.5" fill="#f5c518"/>
+            </svg>
+          </div>
+        </div>
+        <div class="body">
+          <span class="style-tag">SUBTERRANEAN</span>
+          <div class="title">Первый куб</div>
+          <p class="clue">Замечен там, где странствующего по пустыни путника может спасти лишь одна вещь - вода.</p>
+        </div>
+      </div>
+      
+      <!-- КУБ 2 -->
+      <div class="cube-card">
+        <div class="visual">
+          <img src="https://i.imgur.com/vZbeVRW.jpeg" alt="Второй куб" class="cube-img">
+          <span class="tag">ОБЪЕКТ // II</span>
+          <span class="status"><span class="sq"></span>не найден</span>
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="#f5c518" stroke-width="1.8"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#f5c518" stroke-width="1.8"/>
+              <circle cx="12" cy="16" r="1.5" fill="#f5c518"/>
+            </svg>
+          </div>
+        </div>
+        <div class="body">
+          <span class="style-tag">MUSHROOMGLADE</span>
+          <div class="title">Второй куб</div>
+          <p class="clue">Последний раз фиксировался среди изуродованных до неузнаваемости грибов, при этом что-то заставило их мутировать до аномально огромных размеров.</p>
+        </div>
+      </div>
+      
+      <!-- КУБ 3 -->
+      <div class="cube-card">
+        <div class="visual">
+          <img src="https://i.imgur.com/GEauHTJ.jpeg" alt="Третий куб" class="cube-img">
+          <span class="tag">ОБЪЕКТ // III</span>
+          <span class="status"><span class="sq"></span>не найден</span>
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="#f5c518" stroke-width="1.8"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#f5c518" stroke-width="1.8"/>
+              <circle cx="12" cy="16" r="1.5" fill="#f5c518"/>
+            </svg>
+          </div>
+        </div>
+        <div class="body">
+          <span class="style-tag">GEOTHERMAL</span>
+          <div class="title">Третий куб</div>
+          <p class="clue">Отражается в воде, при этом территория рядом с ним начинает очень сильно нагреваться, причем до такой степени, что прям раскаляется до красна.</p>
+        </div>
+      </div>
+      
+      <!-- КУБ 4 -->
+      <div class="cube-card">
+        <div class="visual">
+          <img src="https://i.imgur.com/oYZOAul.jpeg" alt="Четвертый куб" class="cube-img">
+          <span class="tag">ОБЪЕКТ // IV</span>
+          <span class="status"><span class="sq"></span>не найден</span>
+          <div class="lock-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="#f5c518" stroke-width="1.8"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#f5c518" stroke-width="1.8"/>
+              <circle cx="12" cy="16" r="1.5" fill="#f5c518"/>
+            </svg>
+          </div>
+        </div>
+        <div class="body">
+          <span class="style-tag">SKYBOUND</span>
+          <div class="title">Четвёртый куб</div>
+          <p class="clue">Виден только тем, кто не побоится побороть свои страхи высоты среди неизвестных ранее степей.</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- НИЖНИЙ БЛОК: ПРАВИЛА -->
+  <div>
+    <div class="section-head" style="margin-bottom:8px;">
+      <h2 style="font-size: 16px;">Правила события</h2>
+    </div>
+    <div class="rules-bar">
+      <div class="rule-item"><span class="n">01</span><span>Найдите все <b>4 куба</b>, они могут быть в любом биоме или высоте.</span></div>
+      <div class="rule-item"><span class="n">02</span><span>Запишите точные <b>координаты</b> каждого.</span></div>
+      <div class="rule-item"><span class="n">03</span><span>Сделайте скриншот куба с открытым <b>F3</b>.</span></div>
+      <div class="rule-item"><span class="n">04</span><span>Отправьте находки <b>администрации</b> в тикет на главной странице сервиса.</span></div>
+      <div class="rule-item"><span class="n">05</span><span>Активно <b>только в этом сезоне [ 3 ]</b> - потом они исчезнут.</span></div>
+      <div class="rule-item"><span class="n">06</span><span>Приз получает <b>первый</b> собравший все четыре.</span></div>
+    </div>
+  </div>
+
+</main>
+
+
+
+</body>
+</html>
